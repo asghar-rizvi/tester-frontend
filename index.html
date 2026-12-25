@@ -1311,7 +1311,13 @@
   </div>
 
   <script>
-    const API_BASE = "https://vaccine-sponsored-appeared-rogers.trycloudflare.com";
+    const params = new URLSearchParams(window.location.search);
+if (params.get("api")) {
+  localStorage.setItem("ai_studio_api", params.get("api").replace(/\/+$/, ""));
+}
+const API_BASE =
+  localStorage.getItem("ai_studio_api") ||
+  "https://surname-however-geographical-bradley.trycloudflare.com";
 
     // Configure Marked.js safely
     if (window.marked) {
